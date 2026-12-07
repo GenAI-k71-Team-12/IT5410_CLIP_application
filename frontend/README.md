@@ -2,8 +2,18 @@
 
 ## Trạng thái
 
-Frontend Next.js thuộc hạng mục 1.5.1, phụ trách Thành viên 2.
-Thư mục hiện chưa có ứng dụng.
+Giao diện web tĩnh (HTML/CSS/JS ES module, không cần Node hay bước build):
+`index.html`, `styles.css`, `app.js`. Chức năng: tìm theo CLIP hoặc BM25, lọc độ tương đồng,
+phân trang "Xem thêm", xem chi tiết ảnh, tìm ảnh tương tự, link chia sẻ `?q=<truy vấn>`
+và `?api=<base url>` để đổi địa chỉ backend.
+
+Chạy cả backend (cổng 8000) và frontend (cổng 3000, trùng CORS mặc định):
+
+```bash
+scripts/run_dev.sh [artifact_version]   # mặc định coco2017-val-vitb32-v1
+```
+
+Mở http://localhost:3000. Nếu sau này chuyển sang Next.js, dùng `../contracts/client.ts`.
 
 ## Giao diện backend
 
