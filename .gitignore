@@ -7,11 +7,16 @@ __pycache__/
 .env
 node_modules/
 .next/
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
 artifacts/*
 !artifacts/.gitkeep
 .superpowers/
 docs/superpowers/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# COCO 2017 tải thô (ảnh + annotation); dùng data/raw và data/processed theo docs/06_SHARED_DATA.md
+data/train2017/
+data/val2017/
+data/test2017/
+data/annotations_trainval2017/

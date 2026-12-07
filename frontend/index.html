@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLIP Image Search</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand"><span class="logo">◐</span> CLIP<span class="thin">Search</span></div>
+    <div id="status" class="status" title="Trạng thái backend"><i></i><span>Đang kết nối…</span></div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1>Tìm ảnh bằng <span class="grad">ngôn ngữ tự nhiên</span></h1>
+      <p>Mô tả bức ảnh bạn muốn tìm. CLIP hiểu nội dung ảnh, không chỉ từ khóa.</p>
+    </section>
+
+    <form id="search-form" class="searchbox" autocomplete="off">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.4-1.4-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+      <input id="query" type="text" maxlength="500" placeholder="vd: a dog running on the beach" autofocus required>
+      <button type="submit" id="go">Tìm kiếm</button>
+    </form>
+
+    <div class="options">
+      <div class="seg" id="method" role="radiogroup" aria-label="Phương pháp">
+        <button type="button" data-v="clip" class="on">CLIP (ngữ nghĩa)</button>
+        <button type="button" data-v="bm25">BM25 (từ khóa)</button>
+      </div>
+      <label>Số kết quả
+        <select id="topk"><option>12</option><option selected>24</option><option>48</option><option>100</option></select>
+      </label>
+      <label id="sim-wrap">Độ tương đồng tối thiểu
+        <input id="minsim" type="range" min="0" max="0.4" step="0.01" value="0">
+        <output id="minsim-out">tắt</output>
+      </label>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div id="meta" class="meta" hidden></div>
+    <div id="error" class="error" hidden></div>
+    <div id="grid" class="grid"></div>
+    <div id="more-wrap" class="more" hidden><button id="more" type="button">Xem thêm</button></div>
+  </main>
+
+  <footer>IT5410 · CLIP + FAISS · COCO 2017</footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="close" id="close" aria-label="Đóng">×</button>
+      <div class="modal-main">
+        <img id="m-img" alt="">
+        <div class="modal-info">
+          <h3 id="m-id"></h3>
+          <p class="sub" id="m-sub"></p>
+          <ul id="m-caps"></ul>
+          <button id="m-similar" type="button">Tìm ảnh tương tự</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
